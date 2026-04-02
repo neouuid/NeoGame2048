@@ -1,0 +1,124 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Main.gd" id="1_abc"]
+[ext_resource type="PackedScene" path="res://Tile.tscn" id="2_abc"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_abc")
+tile_scene = ExtResource("2_abc")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.98, 0.972, 0.937, 1)
+
+[node name="UI" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -205.0
+offset_top = -280.0
+offset_right = 205.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Header" type="HBoxContainer" parent="UI"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="UI/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.467, 0.431, 0.396, 1)
+theme_override_font_sizes/font_size = 64
+text = "2048"
+
+[node name="ScoreBox" type="VBoxContainer" parent="UI/Header"]
+layout_mode = 2
+alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="UI/Header/ScoreBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.467, 0.431, 0.396, 1)
+theme_override_font_sizes/font_size = 24
+text = "Score: 0"
+
+[node name="RestartBtn" type="Button" parent="UI/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Restart"
+
+[node name="GridBg" type="ColorRect" parent="UI"]
+custom_minimum_size = Vector2(410, 410)
+layout_mode = 2
+color = Color(0.733, 0.678, 0.627, 1)
+
+[node name="GridContainer" type="GridContainer" parent="UI/GridBg"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -195.0
+offset_top = -195.0
+offset_right = 195.0
+offset_bottom = 195.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 4
+
+[node name="Tiles" type="Control" parent="UI/GridBg"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverPanel" type="ColorRect" parent="UI/GridBg"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.93, 0.89, 0.85, 0.7)
+
+[node name="Label" type="Label" parent="UI/GridBg/GameOverPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -25.0
+offset_right = 100.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.47, 0.43, 0.4, 1)
+theme_override_font_sizes/font_size = 48
+text = "Game Over!"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="UI/Header/RestartBtn" to="." method="_on_restart_btn_pressed"]

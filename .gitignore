@@ -1,0 +1,25 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Exported games
+export/
+build/
+bin/
+
+# Godot-specific archives
+*.pck
+*.apk
+*.ipa
+*.exe
+*.aab
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
