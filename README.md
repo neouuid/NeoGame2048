@@ -7,11 +7,13 @@ A classic 2048 game built with **Godot 4**.
 - Fully static-typed GDScript (`class_name` and explicit types).
 - Smooth sliding and merging animations (using Tween).
 - Dynamic color-coding for tiles up to 2048 and beyond.
+- Cross-platform controls: Keyboard (Arrow keys/WASD), Mouse drag, and Touchscreen swipe support.
+- Screen size adaptation for mobile and desktop displays.
 - Automated GitHub Actions CI/CD for Windows standalone executable exports.
 
 ## How to Play
 
-1. Use the **Arrow Keys** (Up, Down, Left, Right) to slide the tiles.
+1. Use the **Arrow Keys** / **WASD**, or **Swipe/Drag** (Mouse/Touchscreen) to slide the tiles.
 2. Tiles with the same number merge into one when they touch.
 3. Add them up to reach **2048**!
 
